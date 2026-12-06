@@ -15,17 +15,17 @@ routes:
   - id: local-blender
     cost: local
     needs: {env: [], tools: [blender]}
-    description: "bash code/render.sh --out out --engine CYCLES (Mac or homelab CPU)"
+    description: "bash code/render.sh --out out --engine CYCLES (Mac or our own CPU box)"
     note: "tier: self-hosted; cost: free (local machine)"
-  - id: homelab-gpu
+  - id: own-gpu
     cost: local
     needs: {env: [], tools: [blender, ssh]}
-    description: "same command on a homelab box with a GPU, --device GPU"
+    description: "same command on our own box with a GPU, --device GPU"
     note: "tier: self-hosted; cost: free (own hardware)"
   - id: vast-gpu
     cost: paid
     needs: {env: [VAST_API_KEY], tools: [blender, ssh]}
-    description: "rent a Vast GPU box (see gpu-render-homelab-vast), --device GPU, destroy after"
+    description: "rent a Vast GPU box (see the GPU render pack), --device GPU, destroy after"
     note: "tier: paid-api; cost: RTX 3060 on-demand USD 0.075/h seen (70mm-gpu-render-node-proof.md)"
 level: L0
 outcome_id: "headless-blender-render"

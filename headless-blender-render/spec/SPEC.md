@@ -4,7 +4,7 @@ Render a Blender scene (or a generated test scene) headless from the command lin
 
 ## Goal
 
-Turn a .blend file (or nothing: a test scene is built) into rendered PNG frames without opening the Blender UI, so an agent can render on a Mac, a homelab box or a rented GPU.
+Turn a .blend file (or nothing: a test scene is built) into rendered PNG frames without opening the Blender UI, so an agent can render on a Mac, our own server or a rented GPU.
 
 ## Steps
 

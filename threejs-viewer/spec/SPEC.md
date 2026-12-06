@@ -16,7 +16,7 @@ Show any GLB (Draco or not, animated or not) on a web page with sane defaults, v
 ## Edge cases
 
 - Draco models need the decoder path (gstatic CDN here); without it the load fails with a decoder error.
-- Headless Chromium uses SwiftShader (CPU WebGL): fine for checks, slow for big scenes. On GPU boxes pass ANGLE flags (see gpu-render-homelab-vast).
+- Headless Chromium uses SwiftShader (CPU WebGL): fine for checks, slow for big scenes. On GPU boxes pass ANGLE flags (see the GPU render pack).
 - file:// URLs block module imports and fetch; always serve over http.
 
 ## Don'ts

@@ -33,7 +33,7 @@ Goal: One command turns whatever 3D file a client or tool hands us into a compac
 
 Render a Blender scene (or a generated test scene) headless from the command line: frames to PNG with Cycles (CPU/GPU) or Eevee, resolution and sample count as flags.
 
-Goal: Turn a .blend file (or nothing: a test scene is built) into rendered PNG frames without opening the Blender UI, so an agent can render on a Mac, a homelab box or a rented GPU.
+Goal: Turn a .blend file (or nothing: a test scene is built) into rendered PNG frames without opening the Blender UI, so an agent can render on a Mac, our own server or a rented GPU.
 
 - path: `headless-blender-render/`
 - keys: VAST_API_KEY

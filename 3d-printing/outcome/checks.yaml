@@ -1,0 +1,7 @@
+checks:
+  - name: demo-stl-manifold
+    run: "rm -rf out && blender -b --factory-startup -noaudio --python code/export_stl.py -- --in demo --out out/demo.stl --size-mm 40 2>/dev/null | grep -E 'non_manifold_edges|size_mm' && test -s out/demo.stl"
+    timeout: 300
+    expect_regex: "non_manifold_edges: 0"
+rubric:
+  - "Slicer shows no errors and the expected size."

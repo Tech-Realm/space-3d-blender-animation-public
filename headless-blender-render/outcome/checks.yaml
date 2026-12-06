@@ -1,0 +1,11 @@
+checks:
+  - name: blender-present
+    run: "blender --version"
+    expect_regex: "Blender \\d+\\.\\d+"
+  - name: render-one-frame
+    run: "rm -rf out && bash code/render.sh --out out --frames 1 --res 320x180 --engine CYCLES --samples 4 && test -s out/frame_0001.png && echo ok"
+    timeout: 300
+    expect_stdout: "ok"
+rubric:
+  - "The rendered frame shows the subject lit and in frame (open it)."
+  - "Frame count matches the requested range."

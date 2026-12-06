@@ -1,0 +1,9 @@
+checks:
+  - name: viewer-loads-glb
+    run: "python3 code/check_viewer.py"
+    timeout: 180
+    expect_stdout: "viewer ok"
+    network: true
+rubric:
+  - "Model is centred and fully in view on desktop and phone."
+  - "Animated models play their first clip."

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GLB viewer</title>
+<style>html,body{margin:0;height:100%;background:#111;color:#ddd;font:14px system-ui;overflow:hidden}
+#c{display:block;width:100%;height:100%}#msg{position:fixed;left:12px;bottom:10px;opacity:.7}</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+"three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<canvas id="c"></canvas><div id="msg">loading…</div>
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
+const canvas = document.getElementById("c"), msg = document.getElementById("msg");
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+const scene = new THREE.Scene();
+scene.add(new THREE.HemisphereLight(0xffffff, 0x333333, 2.2));
+const dir = new THREE.DirectionalLight(0xffffff, 2); dir.position.set(3, 5, 4); scene.add(dir);
+const camera = new THREE.PerspectiveCamera(45, 1, 0.01, 1000);
+const controls = new OrbitControls(camera, canvas); controls.enableDamping = true;
+let mixer = null; const clock = new THREE.Clock();
+function resize() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+addEventListener("resize", resize); resize();
+const src = new URLSearchParams(location.search).get("src") || "model.glb";
+const draco = new DRACOLoader(); draco.setDecoderPath("https://www.gstatic.com/draco/versioned/decoders/1.5.7/");
+const loader = new GLTFLoader(); loader.setDRACOLoader(draco);
+loader.load(src, (gltf) => {
+  const root = gltf.scene; scene.add(root);
+  const box = new THREE.Box3().setFromObject(root), size = box.getSize(new THREE.Vector3()), c = box.getCenter(new THREE.Vector3());
+  const r = Math.max(size.x, size.y, size.z) || 1;
+  const fit = (r / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2))) * Math.max(1, 1 / camera.aspect) * 1.4;
+  camera.position.copy(c).add(new THREE.Vector3(0.6, 0.45, 0.66).normalize().multiplyScalar(fit + r / 2)); controls.target.copy(c); controls.update();
+  if (gltf.animations.length) { mixer = new THREE.AnimationMixer(root); mixer.clipAction(gltf.animations[0]).play(); }
+  let meshes = 0; root.traverse((o) => { if (o.isMesh) meshes++; });
+  window.__meshCount = meshes; window.__viewerReady = true; msg.textContent = src + " · " + meshes + " mesh(es)";
+}, undefined, (err) => { console.error("load failed", err); msg.textContent = "load failed"; window.__viewerReady = false; });
+renderer.setAnimationLoop(() => { const dt = clock.getDelta(); if (mixer) mixer.update(dt); controls.update(); renderer.render(scene, camera); });
+</script>
+</body>
+</html>

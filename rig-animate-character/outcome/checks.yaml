@@ -1,0 +1,9 @@
+checks:
+  - name: export-animated-glb
+    run: "rm -rf out && blender -b --factory-startup -noaudio --python code/rig_demo.py -- --out out/character.glb >/dev/null 2>&1; python3 code/glb_info.py out/character.glb --json"
+    timeout: 300
+    expect_regex: "\"animations\": [1-9].*\"skins\": [1-9]"
+rubric:
+  - "Every bend the motion needs has a joint (elbows included)."
+  - "Motion reviewed at 10-20 fps, no seams or see-through gaps."
+  - "Key poses land on beats when there is music."

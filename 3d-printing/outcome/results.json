@@ -1,0 +1,87 @@
+{
+  "1.0.0": {
+    "at": "2026-12-04",
+    "cost": {
+      "api_usd": null,
+      "compute_secs_avg": 3.0
+    },
+    "env": "darwin-a8f040c2",
+    "failed": [],
+    "history": [
+      {
+        "at": "2026-12-04T10:10:29",
+        "env": "darwin-a8f040c2",
+        "inputs": "default",
+        "ok": true,
+        "route": "local-blender",
+        "run": "r_821b2e3551",
+        "secs": 3.15
+      },
+      {
+        "at": "2026-12-04T17:55:51",
+        "env": "darwin-a8f040c2",
+        "inputs": "default",
+        "ok": true,
+        "route": "local-blender",
+        "run": "r_db9ea5cd90",
+        "secs": 5.04
+      },
+      {
+        "at": "2026-12-04T17:55:53",
+        "env": "darwin-a8f040c2",
+        "inputs": "default",
+        "ok": true,
+        "route": "local-blender",
+        "run": "r_df17b91494",
+        "secs": 2.44
+      },
+      {
+        "at": "2026-12-04T17:55:56",
+        "env": "darwin-a8f040c2",
+        "inputs": "default",
+        "ok": true,
+        "route": "local-blender",
+        "run": "r_6a6a4fc722",
+        "secs": 2.12
+      },
+      {
+        "at": "2026-12-04T18:07:38",
+        "env": "darwin-a8f040c2",
+        "inputs": "default",
+        "ok": true,
+        "route": "local-blender",
+        "run": "r_7d9c8d7a71",
+        "secs": 3.16
+      },
+      {
+        "at": "2026-12-04T18:07:40",
+        "env": "darwin-a8f040c2",
+        "inputs": "default",
+        "ok": true,
+        "route": "local-blender",
+        "run": "r_416f92d7d0",
+        "secs": 2.38
+      },
+      {
+        "at": "2026-12-04T18:07:43",
+        "env": "darwin-a8f040c2",
+        "inputs": "default",
+        "ok": true,
+        "route": "local-blender",
+        "run": "r_babf2c03ec",
+        "secs": 2.73
+      }
+    ],
+    "inputs": "default",
+    "ok": true,
+    "passed": 1,
+    "reliability": {
+      "ok": 7,
+      "total": 7
+    },
+    "route": "local-blender",
+    "run": "r_babf2c03ec",
+    "secs": 2.73,
+    "total": 1
+  }
+}

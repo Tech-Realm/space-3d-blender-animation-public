@@ -1,0 +1,41 @@
+name: headless-blender-render
+version: 1.0.0
+category: video-media
+summary: "Render a Blender scene (or a generated test scene) headless from the command line: frames to PNG with Cycles (CPU/GPU) or Eevee, resolution and sample count as flags."
+needs:
+  env: [VAST_API_KEY]
+  tools: [blender]
+tested_with: [claude-opus-5-5]
+license: MIT
+rights: "Our own spec and code."
+status: tested
+proven: true
+public_candidate: true
+routes:
+  - id: local-blender
+    cost: local
+    needs: {env: [], tools: [blender]}
+    description: "bash code/render.sh --out out --engine CYCLES (Mac or homelab CPU)"
+    note: "tier: self-hosted; cost: free (local machine)"
+  - id: homelab-gpu
+    cost: local
+    needs: {env: [], tools: [blender, ssh]}
+    description: "same command on a homelab box with a GPU, --device GPU"
+    note: "tier: self-hosted; cost: free (own hardware)"
+  - id: vast-gpu
+    cost: paid
+    needs: {env: [VAST_API_KEY], tools: [blender, ssh]}
+    description: "rent a Vast GPU box (see gpu-render-homelab-vast), --device GPU, destroy after"
+    note: "tier: paid-api; cost: RTX 3060 on-demand USD 0.075/h seen (70mm-gpu-render-node-proof.md)"
+level: L0
+outcome_id: "headless-blender-render"
+outcome: "Render a Blender scene (or a generated test scene) headless from the command line: frames to PNG with Cycles (CPU/GPU) or Eevee, resolution and sample count as flags."
+inputs: "see spec/SPEC.md Steps"
+tools: "blender"
+compute: own
+domain_knowledge: "spec/SPEC.md + spec/source.md"
+evidence: "none yet"
+compatibility: "macOS 15+ (author machine); others untested"
+paid_required: false
+own_route: local-blender
+authored_by: agent:content

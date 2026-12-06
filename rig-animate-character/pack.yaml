@@ -1,0 +1,31 @@
+name: rig-animate-character
+version: 1.0.0
+category: video-media
+summary: "Rig a character (armature + automatic weights), keyframe a motion and export an animated, skinned GLB; plus the rigging lessons from our vector-rig work (elbow joints, rotation-invariant joint discs, review at 10-20 fps)."
+needs:
+  env: []
+  tools: [blender, python3]
+tested_with: [claude-opus-5-5]
+license: MIT
+rights: "Our own spec and code."
+status: tested
+proven: true
+public_candidate: true
+routes:
+  - id: local-blender
+    cost: local
+    needs: {env: [], tools: [blender]}
+    description: "blender -b --python code/rig_demo.py -- --out out/character.glb"
+    note: "tier: self-hosted; cost: free (local machine)"
+level: L0
+outcome_id: "rig-animate-character"
+outcome: "Rig a character (armature + automatic weights), keyframe a motion and export an animated, skinned GLB; plus the rigging lessons from our vector-rig work (elbow joints, rotation-invariant joint discs, review at 10-20 fps)."
+inputs: "see spec/SPEC.md Steps"
+tools: "blender, python3"
+compute: own
+domain_knowledge: "spec/SPEC.md + spec/source.md"
+evidence: "none yet"
+compatibility: "macOS 15+ (author machine); others untested"
+paid_required: false
+own_route: local-blender
+authored_by: agent:content

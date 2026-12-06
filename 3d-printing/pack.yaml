@@ -1,0 +1,32 @@
+name: 3d-printing
+version: 1.0.0
+category: video-media
+summary: "Prepare a model for 3D printing with headless Blender: apply transforms, report non-manifold edges, set real-world size in mm and export STL."
+needs:
+  env: []
+  tools: [blender]
+tested_with: [claude-opus-5-5]
+license: MIT
+rights: "Our own spec and code."
+status: tested
+proven: false
+public_candidate: true
+note: "Thin source: our notes has almost nothing on 3D printing; written from Blender docs."
+routes:
+  - id: local-blender
+    cost: local
+    needs: {env: [], tools: [blender]}
+    description: "blender -b --python code/export_stl.py -- --in model.glb --out model.stl --size-mm 80"
+    note: "tier: self-hosted; cost: free (local machine)"
+level: L0
+outcome_id: "3d-printing"
+outcome: "Prepare a model for 3D printing with headless Blender: apply transforms, report non-manifold edges, set real-world size in mm and export STL."
+inputs: "see spec/SPEC.md Steps"
+tools: "blender"
+compute: own
+domain_knowledge: "spec/SPEC.md + spec/source.md"
+evidence: "none yet"
+compatibility: "macOS 15+ (author machine); others untested"
+paid_required: false
+own_route: local-blender
+authored_by: agent:content

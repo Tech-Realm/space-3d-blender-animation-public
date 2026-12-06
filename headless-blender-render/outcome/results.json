@@ -1,0 +1,87 @@
+{
+  "1.0.0": {
+    "at": "2026-12-04",
+    "cost": {
+      "api_usd": null,
+      "compute_secs_avg": 4.27
+    },
+    "env": "darwin-a8f040c2",
+    "failed": [],
+    "history": [
+      {
+        "at": "2026-12-04T10:10:32",
+        "env": "darwin-a8f040c2",
+        "inputs": "default",
+        "ok": true,
+        "route": "local-blender",
+        "run": "r_aa009a9ba4",
+        "secs": 2.38
+      },
+      {
+        "at": "2026-12-04T17:55:53",
+        "env": "darwin-a8f040c2",
+        "inputs": "default",
+        "ok": true,
+        "route": "local-blender",
+        "run": "r_e9a8687893",
+        "secs": 7.19
+      },
+      {
+        "at": "2026-12-04T17:55:57",
+        "env": "darwin-a8f040c2",
+        "inputs": "default",
+        "ok": true,
+        "route": "local-blender",
+        "run": "r_9c46a490ff",
+        "secs": 3.46
+      },
+      {
+        "at": "2026-12-04T17:56:00",
+        "env": "darwin-a8f040c2",
+        "inputs": "default",
+        "ok": true,
+        "route": "local-blender",
+        "run": "r_bfba53c74d",
+        "secs": 3.15
+      },
+      {
+        "at": "2026-12-04T18:07:40",
+        "env": "darwin-a8f040c2",
+        "inputs": "default",
+        "ok": true,
+        "route": "local-blender",
+        "run": "r_ba2c4c39ba",
+        "secs": 5.47
+      },
+      {
+        "at": "2026-12-04T18:07:44",
+        "env": "darwin-a8f040c2",
+        "inputs": "default",
+        "ok": true,
+        "route": "local-blender",
+        "run": "r_1b6d54085b",
+        "secs": 3.92
+      },
+      {
+        "at": "2026-12-04T18:07:48",
+        "env": "darwin-a8f040c2",
+        "inputs": "default",
+        "ok": true,
+        "route": "local-blender",
+        "run": "r_103a7729a9",
+        "secs": 4.3
+      }
+    ],
+    "inputs": "default",
+    "ok": true,
+    "passed": 2,
+    "reliability": {
+      "ok": 7,
+      "total": 7
+    },
+    "route": "local-blender",
+    "run": "r_103a7729a9",
+    "secs": 4.3,
+    "total": 2
+  }
+}

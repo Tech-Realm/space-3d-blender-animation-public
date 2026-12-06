@@ -1,0 +1,36 @@
+name: export-glb-draco
+version: 1.0.0
+category: video-media
+summary: "Convert FBX/OBJ/GLTF/STL/.blend to a web-ready GLB with optional Draco mesh compression via headless Blender, and inspect the result (meshes, animations, extensions, size) with a stdlib script."
+needs:
+  env: []
+  tools: [blender, python3]
+tested_with: [claude-opus-5-5]
+license: MIT
+rights: "Our own spec and code."
+status: tested
+proven: false
+public_candidate: true
+routes:
+  - id: local-blender
+    cost: local
+    needs: {env: [], tools: [blender]}
+    description: "blender -b --python code/convert.py -- --in model.fbx --out model.glb --draco"
+    note: "tier: self-hosted; cost: free (local machine)"
+  - id: gltf-transform
+    cost: local
+    needs: {env: [], tools: [node, npx]}
+    description: "npx -y @gltf-transform/cli optimize in.glb out.glb --compress draco"
+    note: "tier: self-hosted; cost: free (local machine)"
+level: L0
+outcome_id: "export-glb-draco"
+outcome: "Convert FBX/OBJ/GLTF/STL/.blend to a web-ready GLB with optional Draco mesh compression via headless Blender, and inspect the result (meshes, animations, extensions, size) with a stdlib script."
+inputs: "see spec/SPEC.md Steps"
+tools: "blender, python3"
+compute: own
+domain_knowledge: "spec/SPEC.md + spec/source.md"
+evidence: "none yet"
+compatibility: "macOS 15+ (author machine); others untested"
+paid_required: false
+own_route: local-blender
+authored_by: agent:content

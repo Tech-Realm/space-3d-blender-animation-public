@@ -1,0 +1,9 @@
+id: 3d-blender-animation-public
+title: "3D, Blender & animation (public packs)"
+category: video-media
+category_title: "Video & media"
+visibility: public-approved
+owner: waleed
+description: "Public packs from the 3d-blender-animation space: 5 complete public packs."
+license: MIT
+env: [VAST_API_KEY]
